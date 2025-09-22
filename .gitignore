@@ -1,0 +1,30 @@
+# Gradle and build outputs
+.gradle/
+build/
+**/build/
+
+# IntelliJ/Android Studio
+.idea/
+*.iml
+
+# Local configuration
+local.properties
+
+# Generated files
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Crash dumps
+*.hprof
+
+# Gradle distributions and temp directories
+wrapper-temp/
+wrapper-temp-shared/
+gradle-*.zip
+gradle-[0-9]*/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
