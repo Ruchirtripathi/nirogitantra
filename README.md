@@ -1,4 +1,5 @@
-﻿# Telemedicine Compose Prototype
+apkk download link:https://www.upload-apk.com/jXAIGRCMOVLCrNM
+ # Telemedicine Compose Prototype
 
 A Jetpack Compose single-activity Android prototype demonstrating a multilingual telemedicine experience for three roles: Patient, Doctor, and Jan Aushadi Worker. The UI is wired end-to-end with mock data, voice-to-text, and a pluggable symptom prediction client so the app can be demoed without any backend services.
 
