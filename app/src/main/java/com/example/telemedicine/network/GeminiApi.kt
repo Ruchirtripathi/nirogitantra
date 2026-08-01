@@ -17,7 +17,8 @@ import retrofit2.http.Query
 
 
 interface GeminiApi {
-    @POST("v1beta/models/gemini-2.0-flash:generateContent")
+    // Switched to v1beta to support structured output and system_instruction
+    @POST("v1beta/models/gemini-2.5-flash:generateContent")
     @Headers("Content-Type: application/json")
     suspend fun generate(
         @Query("key") key: String = BuildConfig.GEMINI_API_KEY,

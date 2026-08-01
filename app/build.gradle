@@ -16,7 +16,7 @@ android {
         versionName "1.0"
 
         // BuildConfig flags/keys (example – keep yours if you already set them)
-        buildConfigField "String", "GEMINI_API_KEY", "\"${project.findProperty("GEMINI_API_KEY") ?: "AIzaSyBmRzLNfb6LFCvDjk_0MNpEvPY-tGyb7iA"}\""
+        buildConfigField "String", "GEMINI_API_KEY", "\"${project.findProperty("GEMINI_API_KEY") ?: "AIzaSyCkaj6HS5pyIojORnI8nS9ieJjeAChwbGI"}\""
         buildConfigField "String", "ELEVENLABS_API_KEY", "\"${project.findProperty("ELEVENLABS_API_KEY") ?: "sk_453efeb6fe9f9b8909ac1cb7bd16e22d95809a236cce0803"}\""
         buildConfigField "String", "ELEVENLABS_VOICE_ID", "\"${project.findProperty("ELEVENLABS_VOICE_ID") ?: "EXAVITQu4vr4xnSDxMaL"}\""
         buildConfigField "boolean", "USE_ELEVENLABS_TTS", "${(project.findProperty("USE_ELEVENLABS_TTS") ?: "true")}"
@@ -53,6 +53,9 @@ android {
     }
 
     packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }

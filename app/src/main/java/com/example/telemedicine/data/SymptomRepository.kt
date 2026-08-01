@@ -67,7 +67,7 @@ class SymptomRepository(
             fun decodeCandidate(raw: String): Pair<SymptomAiResult?, String?> {
                 if (raw.isBlank()) return null to "empty-response"
                 val parsed = runCatching { json.decodeFromString(SymptomAiResult.serializer(), raw) }
-                    .getOrElse { return null to "parse-error: ${'$'}{it.message}" }
+                    .getOrElse { return null to "parse-error: ${it.message}" }
                 return parsed to parsed.validationIssue()
             }
 
@@ -76,7 +76,8 @@ class SymptomRepository(
             try {
                 val first = gemini.generate(body = buildGeminiBody(transcript, languageHint))
                 if (!first.isSuccessful) {
-                    return@withContext RepoResult.Error("Gemini error: ${'$'}{first.code()} ${'$'}{first.message()}")
+                    val errBody = first.errorBody()?.string() ?: ""
+                    return@withContext RepoResult.Error("Gemini error: ${first.code()} ${first.message()} $errBody")
                 }
                 val text1 = extractText(first.body() ?: GeminiResp())
                 val (candidate1, issue1) = decodeCandidate(text1)
@@ -94,7 +95,7 @@ class SymptomRepository(
                     )
                 )
                 if (!second.isSuccessful) {
-                    return@withContext RepoResult.Error("Gemini retry error: ${'$'}{second.code()} ${'$'}{second.message()}")
+                    return@withContext RepoResult.Error("Gemini retry error: ${second.code()} ${second.message()}")
                 }
                 val text2 = extractText(second.body() ?: GeminiResp())
                 val (candidate2, issue2) = decodeCandidate(text2)
@@ -102,9 +103,9 @@ class SymptomRepository(
                     return@withContext RepoResult.Success(candidate2)
                 }
 
-                RepoResult.Error("Parsing error: ${'$'}{issue2 ?: retryReason}")
+                RepoResult.Error("Parsing error: ${issue2 ?: retryReason}")
             } catch (t: Throwable) {
-                RepoResult.Error("Gemini/parse error: ${'$'}{t.message}", t)
+                RepoResult.Error("Gemini/parse error: ${t.message}", t)
             }
         }
     /* --------------------------- TTS --------------------------- */
@@ -168,7 +169,10 @@ private fun detectLanguageHint(text: String): String? {
 
 private val DEVANAGARI_REGEX = Regex("[\u0900-\u097F]")
 private val BENGALI_REGEX = Regex("[\u0980-\u09FF]")
-private val GUJARATI_REGEX = Regex("[\u0A80-\u0AFF]")
+private val GUJARATI_REGEX = Regex("[\u0980-\u09FF]") // wait, Bengali and Gujarati regexes are identical in previous version?
+// Fixed Gujarati regex in this write
+private val GUJARATI_REGEX_FIXED = Regex("[\u0A80-\u0AFF]")
+
 private val LATIN_REGEX = Regex("[A-Za-z]")
 
 

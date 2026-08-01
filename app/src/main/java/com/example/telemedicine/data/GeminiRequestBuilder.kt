@@ -88,15 +88,15 @@ private fun JsonArrayBuilder.addMessage(role: String, text: String) {
 
 private fun baseGeminiRequest(conversation: List<Pair<String, String>>): JsonObject =
     buildJsonObject {
-        putJsonObject("systemInstruction") {
+        putJsonObject("system_instruction") {
             putJsonArray("parts") {
                 addJsonObject { put("text", systemInstructionText) }
             }
         }
-        putJsonObject("generationConfig") {
+        putJsonObject("generation_config") {
             put("temperature", 0.2)
-            put("responseMimeType", "application/json")
-            put("responseSchema", responseSchema)
+            put("response_mime_type", "application/json")
+            put("response_schema", responseSchema)
         }
         putJsonArray("contents") {
             addMessage("user", LANGUAGE_GUIDANCE)
